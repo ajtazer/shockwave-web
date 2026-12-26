@@ -46,7 +46,8 @@ The official [dirplayer-rs](https://github.com/igorlira/dirplayer-rs) release (v
    ```
    Replace the original URL prefix in the launch command with `{dir}`, and write `'` as `&apos;` inside the attribute.
 4. Set `data-width` and `data-height` to the game's stage size. A box that's too small cuts off part of the screen. Metal Mayhem's menu buttons sit along the bottom of an 800×600 stage.
-5. Serve the folder over HTTP(S). Opening the page from disk won't work.
+5. If a menu shows `undefined` or `NaN`, add `data-flash-wait="3000"`. The game is filling in its Flash menu before the menu has started. World Tour needs this and Metal Mayhem 2 doesn't. It adds about 3 seconds to every Flash menu, so leave it out if the menus are fine.
+6. Serve the folder over HTTP(S). Opening the page from disk won't work.
 
 ## When a game won't start
 
