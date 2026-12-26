@@ -16,6 +16,8 @@ git apply /path/to/dirplayer-rs.patch
 npm ci --ignore-scripts
 (cd vm-rust && wasm-pack build --target web --no-opt)
 npx vite build -c vite.config.polyfill.js   # -> dist-polyfill/dirplayer-polyfill.js
+# The build embeds the same wasm twice, and the player only uses the compressed copy. Drop the other (18.3 MB -> 4.8 MB):
+perl -pi -e 's#data:application/wasm;base64,[A-Za-z0-9+/=]+#data:,#' dist-polyfill/dirplayer-polyfill.js
 ```
 
 `ruffle/` is the Ruffle build from the official dirplayer-rs v0.8.1 release. Its submodule commit is the same in v0.8.1 and PR #244.
